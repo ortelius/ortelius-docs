@@ -1,7 +1,7 @@
 ---
 title: "How To Tips"
 linkTitle: "How To Tips"
-weight: 10
+weight: 80
 description: >
   Tips on opening an issue, making documentation changes, submitting coding changes, creating videos, and helping with project management.
 ---
@@ -67,10 +67,6 @@ Video requirements:
 - Added to the appropriate YouTube playlist.
 
 ## Project Management
-
-### Trello
-
-[Kanban Board for Ortelius](https://trello.com/b/EzTxe83X/kanban-board-for-ortelius) is used to track tasks spanning multiple SIGs and development efforts. Trello cards will contain links to the GitHub issues where appropriate.
 
 ### GitHub Labels and Tags
 

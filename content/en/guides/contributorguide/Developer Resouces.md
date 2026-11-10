@@ -1,6 +1,6 @@
 ---
-title: "Developer Resources"
-linkTitle: "Developer Resources"
+title: "Developer Tool Setup"
+linkTitle: "Developer Tool Setup"
 weight: 10
 description: >
   Tools, Tips and Tricks for Developers.

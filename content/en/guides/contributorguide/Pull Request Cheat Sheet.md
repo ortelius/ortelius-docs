@@ -1,7 +1,7 @@
 ---
 title: "Pull Request (PR) Cheat Sheet"
 linkTitle: "Pull Request Cheat Sheet"
-weight: 10
+weight: 90
 description: >
   Pull Request (PR) Cheat Sheet.
 ---

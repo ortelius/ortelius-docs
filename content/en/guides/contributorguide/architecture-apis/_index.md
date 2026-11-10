@@ -1,10 +1,10 @@
 ---
-title: "Developer Resources"
-linkTitle: "Developer Resources"
+title: "Architecture and APIs"
+linkTitle: "Architecture and APIs"
 weight: 70
 type: guides
 description: >
-  APIs, the object model, contributor docs, and development setup.
+  Architecture, APIs, and the object model.
 ---
 
 Technical documentation for engineers integrating with Ortelius or contributing to it.

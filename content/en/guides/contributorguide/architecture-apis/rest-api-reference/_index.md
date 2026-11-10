@@ -1,7 +1,7 @@
 ---
 title: "REST API Reference"
 linkTitle: "REST API Reference"
-weight: 10
+weight: 40
 type: guides
 description: >
   REST and GraphQL endpoints, Kafka event schema, and the database schema, for engineers integrating with Ortelius directly.
