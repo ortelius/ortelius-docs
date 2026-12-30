@@ -9,7 +9,7 @@ aliases:
   - /guides/userguide/relscanner-job/
 ---
 
-The Release Scanner (`relscanner-job`) is a Kubernetes CronJob that automatically discovers new software releases from GitHub and GitLab, enriches each with SBOM data, Git provenance, and OpenSSF Scorecard results, and syncs the release records to the Ortelius/DeployHub backend (`ortelius`) via the `/api/v1/releases` API.
+The Release Scanner (`relscanner-job`) is a Kubernetes CronJob that automatically discovers new software releases from GitHub and GitLab, enriches each with SBOM data, Git provenance, and OpenSSF Scorecard results, and syncs the release records to the Ortelius/DeployHub backend (`ortelius`) via the `/api/v1/releases` API. These are release-scanner operations, not runtime endpoint scans; use explicit deployment mapping evidence for runtime reporting.
 
 This component runs alongside the Ortelius backend and complements the [Deployment Tracking for GKE](https://github.com/ortelius/deployment-gke) capability by capturing releases at their source — the CI/CD pipeline / release process — rather than at runtime cluster observation.
 
@@ -17,9 +17,9 @@ This component runs alongside the Ortelius backend and complements the [Deployme
 
 Each run makes three passes over different repo sources, deduplicating by owner/repo so a repo tracked in more than one place is only scanned once:
 
-1. **GitHub App installations** — for every user in the Ortelius database with a connected GitHub App installation (`GITHUB_APP_ID`/`GITHUB_PRIVATE_KEY` must be set, otherwise this pass is skipped), queries all accessible repositories via the GitHub Apps API
+1. **GitHub App installations** — for every user in the Ortelius database with a connected GitHub App installation (`GITHUB_APP_ID`/`GITHUB_PRIVATE_KEY` must be set, otherwise this pass is skipped), uses repository access authorized through the GitHub App and saved repository selections; verify the scanner version and configuration
 2. **Org-level tracked repos** — repos explicitly tracked by an org (`org.tracked_repos`, GitOps-managed), on either GitHub or GitLab, using the org's GitHub App installation, an org-level encrypted PAT, or a system-wide fallback token
-3. **System-wide public tracked repos** — public repos anyone has favorited by name (`system_tracked_repos`, GitHub or GitLab), scanned using the `GITHUB_TOKEN`/`GITLAB_TOKEN` system tokens, no org credential required
+3. **System-wide public tracked repos** — public repositories registered for monitoring (`system_tracked_repos`, GitHub or GitLab), scanned using the `GITHUB_TOKEN`/`GITLAB_TOKEN` system tokens, no org credential required
 
 For each in-scope repository, the scanner:
 
@@ -89,6 +89,8 @@ Scan state lives in a single ArangoDB document at `metadata/relscanner_state` �
 | `GITHUB_PRIVATE_KEY` | _(none)_ | GitHub App private key (PEM) — required alongside `GITHUB_APP_ID` for Pass 1 |
 | `GITHUB_TOKEN` | _(none)_ | System-level GitHub token used for Pass 3 (public tracked repos) and as a fallback for org-tracked public GitHub repos |
 | `GITLAB_TOKEN` | _(none)_ | System-level GitLab token used for Pass 3 (public tracked repos) |
-| `ARANGO_HOST` / `ARANGO_PORT` / `ARANGO_USER` / `ARANGO_PASS` | see [backend architecture guide](https://github.com/ortelius/ortelius/blob/main/docs/architecture.md#environment-variables-reference) | ArangoDB connection, shared with the main backend |
+| `ARANGO_HOST` / `ARANGO_PORT` / `ARANGO_USER` / `ARANGO_PASS` | see [backend architecture guide](https://github.com/ortelius/backend/blob/main/docs/architecture.md#environment-variables-reference) | ArangoDB connection, shared with the main backend |
 
 For Pass 2 (org-tracked private repos), credentials come from the org document itself (GitHub App installation ID, or an encrypted GitHub/GitLab PAT set via `POST /api/v1/orgs/:org/credentials`) rather than from this job's own environment variables.
+
+> Integration note: this component is maintained in a separate repository. Deployment settings and scan cadence depend on the installed version; consult its README and chart before configuring it.

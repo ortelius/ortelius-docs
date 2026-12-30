@@ -7,7 +7,7 @@ description: >
   See every endpoint a vulnerable package actually reaches.
 ---
 
-**Blast radius** is how far a vulnerable component's impact actually reaches — every deployed endpoint running a release that includes it, not just the release itself. See the [Glossary](../../../reference/glossary/) for the short definition.
+**Blast radius** is how far a vulnerable component's impact actually reaches — every deployed endpoint running a release that includes it, not just the release itself. See the [Glossary](/guides/contributorguide/architecture-apis/core-concepts/) for the short definition.
 
 From a CVE or package, Ortelius traces:
 

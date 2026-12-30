@@ -1,14 +1,14 @@
 ---
-title: "Review Deployment and DORA Metrics"
-linkTitle: "Review Deployment and DORA Metrics"
+title: "Review Deployments"
+linkTitle: "Review Deployments"
 weight: 40
 type: guides
 description: >
-  Monitor what's deployed where, and how frequently.
+  Review deployed versions and the freshness of recorded deployment evidence.
 ---
 
-Ortelius tracks deployments as they happen — via GitHub Actions workflow runs, the [`relscanner-job`](../../integrations/deployment-tracking-github-gitlab/) scanner, or [GKE deployment tracking](../../integrations/deployment-tracking-gke/) — and surfaces them under the **Synced Endpoints** view, showing exactly where each release is currently running (Kubernetes, Docker, VMs, or serverless).
+Use **Published Releases and Deployments** to review the recorded versions grouped by release or endpoint. The deployment history shows when mappings were recorded or retired. For critical and high findings on currently mapped deployments, use **Post-Deployment CVE Exposure**.
 
-This deployment history is also what powers [blast radius analysis](../investigate-vulnerabilities/review-blast-radius-impact/) — knowing where a release is deployed is what lets Ortelius tell you which endpoints a given CVE actually affects.
+A successful CI run, a published release or a newer version is not proof of deployment. Ortelius reports from sync records, not live endpoint inspection. Use your deployment system as the source of evidence for any gaps.
 
-If your setup doesn't yet have deployment data flowing, revisit [Track Deployments](../../start-here/track-deployments/) in Start Here.
+The reviewed UI does not provide a complete DORA metrics suite. See [Map Software to Endpoints](../map-endpoints/) and [Read Exposure Reports](../exposure-reports/).

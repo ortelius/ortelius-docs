@@ -3,7 +3,7 @@
 
 # Default build settings
 [build]
-  command = "npm install && hugo"
+  command = "npm ci && NODE_PATH=\"$PWD/node_modules\" hugo"
   publish = "public"
 
 [build.environment]

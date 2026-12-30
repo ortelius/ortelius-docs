@@ -14,10 +14,10 @@ Self-hosting Ortelius means running the backend, database (ArangoDB), and option
 This is the right choice if:
 
 - You need full control over data residency
-- You're operating in a regulated or air-gapped environment
+- You operate in a regulated or restricted environment and can arrange release and advisory ingestion for your connectivity constraints
 - You want to customize or extend the platform's deployment topology
 
-Platform engineers, infrastructure teams, and security reviewers evaluating a self-hosted deployment should also read the [Architecture Guide](../../../developer-resources/core-concepts/architecture-guide/) for the full non-functional requirements, technology stack, and deployment architecture.
+Platform engineers, infrastructure teams, and security reviewers evaluating a self-hosted deployment should also read the [Architecture Guide](/guides/contributorguide/architecture-apis/core-concepts/architecture-guide/) for the full non-functional requirements, technology stack, and deployment architecture.
 
 ## Install with Helm
 

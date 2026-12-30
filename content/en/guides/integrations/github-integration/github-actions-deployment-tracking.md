@@ -1,15 +1,12 @@
 ---
-title: "GitHub Actions Deployment Tracking"
-linkTitle: "GitHub Actions Deployment Tracking"
+title: "GitHub Actions and Deployment Evidence"
+linkTitle: "GitHub Actions and Deployment Evidence"
 weight: 30
 type: guides
 description: >
-  How a successful GitHub Actions workflow run becomes a deployment record.
+  Distinguish CI success from a recorded runtime deployment.
 ---
 
-When a repository is onboarded (see [Onboard Repositories](../onboard-repositories/)), Ortelius inspects recent GitHub Actions workflow runs. For each run that completed successfully, it creates:
+A successful GitHub Actions workflow is evidence that CI executed, not that the resulting artifact reached a runtime endpoint. The current backend GitHub onboarding does not create synthetic `github-actions/<owner>/<repo>` endpoints.
 
-- A `github-actions/<owner>/<repo>` [endpoint](../../../developer-resources/core-concepts/endpoints/)
-- A [sync record](../../../developer-resources/core-concepts/sync-records/), with the release version set to the first 7 characters of the run's head commit SHA
-
-This is a lightweight way to get *some* deployment signal without deploying a separate scanner component, but it only reflects that a workflow ran successfully — not that a specific artifact reached a specific runtime environment. For deeper deployment tracking that follows a release into GitHub/GitLab CI/CD and into running container images, see [Deployment Tracking Using GitHub and GitLab](../../deployment-tracking-github-gitlab/) and, for GKE specifically, [Deployment Tracking for GKE](../../deployment-tracking-gke/).
+For deployment visibility, record the specific release and actual target after deployment succeeds, through a [manual endpoint mapping](/guides/using-ortelius/map-endpoints/), an explicit GitOps mapping, or the [sync API](/guides/contributorguide/architecture-apis/rest-api-reference/). A configured external scanner may discover artifacts and produce additional evidence; check its configuration. Do not equate artifact publication with deployment.

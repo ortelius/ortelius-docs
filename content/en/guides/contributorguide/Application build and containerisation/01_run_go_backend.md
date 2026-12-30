@@ -6,100 +6,27 @@ description: >
   Steps required to run the ortelius Go service on your local machine
 ---
 
-# Running the ortelius Locally
-
-The Ortelius backend ([ortelius/ortelius](https://github.com/ortelius/ortelius)) is a Go REST API that tracks SBOMs through the release lifecycle and maps them to CVEs.
-
-## Tools Needed
-
-- [Go](https://go.dev/dl/) (1.26 or later)
-- [VS Code](https://code.visualstudio.com/) with the [Go extension](https://marketplace.visualstudio.com/items?itemName=golang.Go)
-- [Docker](https://docs.docker.com/get-docker/) (for the ArangoDB test database)
-- [Git](https://git-scm.com/)
-- Linux, macOS, or Windows with WSL2
-
-## Clone the Repository
+Use the Go version specified in [backend/go.mod](https://github.com/ortelius/backend/blob/main/go.mod) (1.26.10 at the reviewed commit), Git and Docker or an existing ArangoDB instance.
 
 ```bash
-cd /path/to/working_directory
-git clone https://github.com/ortelius/ortelius.git
-cd ortelius
-```
-
-## Install Dependencies
-
-```bash
+git clone https://github.com/ortelius/backend.git
+cd backend
 go mod download
+docker run --rm --name ortelius-local-db -e ARANGO_ROOT_PASSWORD=local-dev-password -p 127.0.0.1:8529:8529 arangodb:3.12
 ```
 
-## Start the Test Database
-
-Pull and run ArangoDB locally:
-
-```bash
-docker run -it --rm -e ARANGO_NO_AUTH=1 -p 8529:8529 -v $HOME/arangodb:/var/lib/arangodb3 arangodb
-```
-
-Connection details:
-- Web UI: `http://localhost:8529`
-- Database: `ortelius`
-
-## Configure Environment
-
-Copy the example environment file (if present) or set the required variables:
+In a separate terminal, from backend:
 
 ```bash
 export ARANGO_HOST=localhost
 export ARANGO_PORT=8529
 export ARANGO_USER=root
-# No auth required with ARANGO_NO_AUTH=1
-export ARANGO_DB=ortelius
-```
-
-Check the repo's `README` for the full list of required environment variables.
-
-## Run the Server
-
-```bash
+export ARANGO_PASS=local-dev-password
+export MS_PORT=3000
+export JWT_SECRET="$(openssl rand -hex 32)"
 go run .
 ```
 
-The API will start on the port specified in the repo's configuration (check `README` or the config files).
+Use a local-only database. Adjust settings as needed for your environment. Configure RBAC, admin bootstrap, email and integrations using the [Architecture Guide](/guides/contributorguide/architecture-apis/core-concepts/architecture-guide/). Real user onboarding, GitHub connection and vulnerability ingestion need their own configuration.
 
-## Run Tests
-
-```bash
-go test ./...
-```
-
-## Build a Docker Image
-
-```bash
-docker build -t ortelius .
-docker run -p 8080:8080 ortelius
-```
-
-## VS Code Setup
-
-1. Open the `ortelius` folder in VS Code (`File → Open Folder`).
-2. When prompted, install the recommended Go tools (gopls, dlv, staticcheck).
-3. Use the **Run and Debug** panel (`Ctrl+Shift+D`) to launch and debug the server.
-4. Set breakpoints directly in the editor.
-
-## Common Errors
-
-### `go: module not found`
-Run `go mod tidy` to clean up and verify dependencies:
-```bash
-go mod tidy
-```
-
-### Database connection refused
-Make sure the Docker ArangoDB container is running and the port mapping matches your environment variables.
-
-### Line ending issues (WSL2 on Windows)
-If scripts fail with `bad interpreter` errors, convert line endings:
-```bash
-sudo apt install dos2unix
-dos2unix your_script.sh
-```
+Run `go test ./...` to test backend code; integration tests may require a configured database or other services. See [frontend setup](../01_run_nextjs_frontend/) for the browser application.

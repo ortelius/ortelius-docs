@@ -16,3 +16,5 @@ Ortelius (via [`relscanner-job`](../deployment-tracking-github-gitlab/) and the 
 5. [cdxgen](cdxgen/) (fallback, especially for C/C++)
 
 See [Attach or Discover SBOMs](../../start-here/attach-or-discover-sboms/) for the beginner-facing setup explanation.
+
+> Integration note: this component is maintained in a separate repository. Deployment settings and scan cadence depend on the installed version; consult its README and chart before configuring it.

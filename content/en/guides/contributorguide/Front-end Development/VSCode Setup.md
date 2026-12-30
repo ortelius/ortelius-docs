@@ -49,14 +49,16 @@ Install these from the Extensions panel (`Ctrl+Shift+X`):
 3. Install dependencies:
 
    ```bash
-   npm install
+   npm ci
    ```
 
 4. Copy and configure the environment file:
 
    ```bash
-   cp .env.example .env.local
-   # Edit .env.local and set NEXT_PUBLIC_API_URL to your local backend URL
+   cat > .env.local <<EOF
+   RUNTIME_REST_ENDPOINT=http://localhost:3000/api/v1
+   RUNTIME_GRAPHQL_ENDPOINT=http://localhost:3000/api/v1/graphql
+   EOF
    ```
 
 ## Running and Debugging
@@ -69,7 +71,7 @@ Open the integrated terminal (`Ctrl+\``) and run:
 npm run dev
 ```
 
-The app hot-reloads at `http://localhost:3000` as you edit files.
+The app hot-reloads at `http://localhost:4000` as you edit files.
 
 ### Debugging in VS Code
 
@@ -89,7 +91,7 @@ Create a `.vscode/launch.json` if one is not already in the repo:
       "name": "Next.js: debug client-side",
       "type": "chrome",
       "request": "launch",
-      "url": "http://localhost:3000"
+      "url": "http://localhost:4000"
     }
   ]
 }
@@ -111,7 +113,7 @@ Connect at `http://localhost:8529` — no authentication required (ARANGO_NO_AUT
 
 ## Accessing the UI
 
-With the dev server running, open `http://localhost:3000` in your browser. Changes to source files appear immediately without a manual refresh.
+With the dev server running, open `http://localhost:4000` in your browser. Changes to source files appear immediately without a manual refresh.
 
 ## Line Ending Configuration
 

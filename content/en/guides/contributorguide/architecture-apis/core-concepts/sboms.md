@@ -22,4 +22,4 @@ SBOMs are deduplicated by SHA256 content hash and linked to a release via the `r
 
 ## How SBOM data reaches a release
 
-See [Attach or Discover SBOMs](../../../start-here/attach-or-discover-sboms/) for the setup-flow explanation, and [SBOM Integration](../../../integrations/sbom-integration/) for the full list of sources Ortelius can pull an SBOM from (OCI attestations, GitHub Release assets, Syft, cdxgen).
+See [Attach or Discover SBOMs](/guides/start-here/attach-or-discover-sboms/) for the setup-flow explanation, and [SBOM Integration](/guides/integrations/sbom-integration/) for the full list of sources Ortelius can pull an SBOM from (OCI attestations, GitHub Release assets, Syft, cdxgen).

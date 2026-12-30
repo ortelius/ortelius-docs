@@ -15,7 +15,7 @@ An org owner stores a GitLab PAT directly on the org via `POST /api/v1/orgs/:org
 
 ## System-wide public tracked repos
 
-Public GitLab repositories can be favorited by name by any authenticated user via `POST /api/v1/tracked-repos`, using a system-wide `GITLAB_TOKEN` fallback — no org credential required.
+Public GitLab repositories can be registered for monitoring by name by any authenticated user via `POST /api/v1/tracked-repos`, using a system-wide `GITLAB_TOKEN` fallback — no org credential required.
 
 ## What gets tracked
 

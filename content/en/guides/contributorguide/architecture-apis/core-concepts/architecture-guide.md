@@ -27,7 +27,7 @@ The system is designed to handle large-scale vulnerability management workloads 
 
 Individual CVE records are processed and stored during ingestion with CVSS score calculation adding negligible overhead (<1ms per CVE). The ingestion pipeline can process over 50,000 CVE records per hour. The API service handles concurrent requests from 100+ clients without degradation. Database indexes optimize query performance for common access patterns, including a persistent index on `database_specific.severity_rating` for fast severity-based filtering. Connection pooling ensures efficient resource utilization.
 
-The system scales to support over one million releases, 500,000 unique SBOMs, 100,000 CVE records, and unlimited endpoint/sync records while maintaining responsive query performance. Severity-based queries use optimized single-pass traversal with string-based filtering to avoid loading large result sets into memory.
+The backend uses indexed collections and materialized vulnerability relationships to support larger inventories; capacity and performance depend on deployment resources and workload. Severity-based queries use optimized single-pass traversal with string-based filtering to avoid loading large result sets into memory.
 
 **Deployment Strategy:** Rolling updates are used for all system deployments to ensure zero-downtime operation and eliminate the need for maintenance windows. The rolling update strategy progressively replaces instances of the previous version with the new version, maintaining service availability throughout the deployment process.
 
@@ -154,7 +154,7 @@ Dashboard queries use a two-phase approach to avoid O(days × collections) scans
 1. **Phase 1** — resolve the latest active `(endpoint, release, version)` snapshot once
 2. **Phase 2** — fetch all relevant lifecycle events in a single pass, then aggregate per day in-memory
 
-This reduces database I/O from O(days × collections) to O(1 × collections). See [SLA Reference](../../../reference/sla-reference/) for the underlying targets these metrics compare against.
+This reduces database I/O from O(days × collections) to O(1 × collections). See [SLA Reference](/guides/configure-ortelius/configure-sla-policy/) for the underlying targets these metrics compare against.
 
 ## Deployment Architecture
 
@@ -255,13 +255,13 @@ Rate limiting is on the roadmap and not yet implemented. Deploy behind a reverse
 
 ## Getting a basic instance running
 
-For the minimal steps to get a backend running against a local database, see [Self-Hosted](../../../start-here/choose-your-path/self-hosted/) in Start Here.
+For the minimal steps to get a backend running against a local database, see [Self-Hosted](/guides/start-here/choose-your-path/self-hosted/) in Start Here.
 
 ## Optional Integrations
 
 ### GitHub App
 
-The GitHub App integration allows users to connect their GitHub installation and onboard repos directly from the UI. See [GitHub Integration](../../../integrations/github-integration/) for the connection flow, and configure it with:
+The GitHub App integration allows users to connect their GitHub installation and onboard repos directly from the UI. See [GitHub Integration](/guides/integrations/github-integration/) for the connection flow, and configure it with:
 
 ```bash
 GITHUB_APP_ID=123456
@@ -306,7 +306,7 @@ KAFKA_API_SECRET=your-api-secret
 
 If `KAFKA_API_KEY` and `KAFKA_API_SECRET` are not set, the processor connects without SASL/TLS (local development mode).
 
-Event schema: see the [REST API Reference](../rest-api-reference/#kafka-event-schema).
+Event schema: see the [REST API Reference](/guides/contributorguide/architecture-apis/rest-api-reference/#kafka-event-schema).
 
 ## Environment Variables Reference
 

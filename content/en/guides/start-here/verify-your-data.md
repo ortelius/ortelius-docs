@@ -9,11 +9,12 @@ aliases:
   - /guides/userguide/data-validation/
 ---
 
-After onboarding, go to your dashboard. You should see:
+1. Open **My Software** and confirm the expected organization is monitored.
+2. Open its card and locate the projects and versions in the component table or **Published Releases and Deployments**.
+3. Open a release to confirm that a usable SBOM and package identities are present.
+4. If deployed, confirm the expected version and endpoint appear under the deployment view. Compare the recorded time with your actual deployment evidence.
+5. Review the release vulnerability details and exposure summaries.
 
-- Your repositories listed under **Releases**, with a version per GitHub release.
-- `github-actions/<owner>/<repo>` listed as an endpoint under **Endpoints**, if any workflow runs succeeded.
-
-If both of those are present, your release and deployment metadata is flowing correctly. That's expected at this stage even if you don't see any CVEs yet — see [Attach or Discover SBOMs](../attach-or-discover-sboms/) and [Sync Vulnerability Data](../sync-vulnerability-data/) for the next layer of data.
+No deployment mappings is normal for published software that is not deployed. No vulnerability matches may mean an empty or missing SBOM, unsupported identities, delayed ingestion, or genuinely no known matching CVEs. Do not treat missing evidence as proof of safety.
 
 Next: [Attach or Discover SBOMs](../attach-or-discover-sboms/).

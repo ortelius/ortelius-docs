@@ -6,76 +6,13 @@ description: >
   Steps required to build and run the ortelius in Docker
 ---
 
-# Containerising the ortelius
-
-## Before Starting
-
-- Docker installed and running
-- WSL2 (Windows) or native Linux/macOS terminal
-- The `ortelius` repo cloned locally
-
-## Dockerfile
-
-The repo includes a `Dockerfile`. A typical multi-stage Go build looks like this:
-
-```dockerfile
-# Build stage
-FROM golang:1.21-alpine AS builder
-WORKDIR /app
-COPY go.mod go.sum ./
-RUN go mod download
-COPY . .
-RUN go build -o server .
-
-# Run stage
-FROM alpine:latest
-WORKDIR /app
-COPY --from=builder /app/server .
-EXPOSE 8080
-ENTRYPOINT ["./server"]
-```
-
-> Check the repo's actual `Dockerfile` — use that file rather than overwriting it.
-
-## Build the Image
+Build using the checked-in [backend Dockerfile](https://github.com/ortelius/backend/blob/main/Dockerfile). Start a separate ArangoDB instance first.
 
 ```bash
-docker build -t ortelius/ortelius .
+docker build -t ortelius-backend .
+docker run --rm -p 127.0.0.1:3000:3000 --env-file backend-local.env ortelius-backend
 ```
 
-## Run the Container
+Run from the backend checkout. Set `MS_PORT=3000`, `ARANGO_URL` (reachable from inside the container), `ARANGO_USER`, `ARANGO_PASS` and a unique `JWT_SECRET` in a protected local env file; do not commit it. See [Running the Go Backend Locally](../01_run_go_backend/) for prerequisites.
 
-Pass your environment variables directly or use a `.env` file:
-
-```bash
-docker run -p 8080:8080 \
-  -e ARANGO_HOST=host.docker.internal \
-  -e ARANGO_PORT=8529 \
-  -e ARANGO_USER=root \
-  -e ARANGO_NO_AUTH=1 \
-  -e ARANGO_DB=ortelius \
-  ortelius/ortelius
-```
-
-(On Linux, replace `host.docker.internal` with your actual host IP.)
-
-The API will be available at `http://localhost:8080`.
-
-## Run with Docker Compose
-
-If the repo includes a `docker-compose.yml`, use:
-
-```bash
-docker compose up --build
-```
-
-This brings up the backend alongside any required services (e.g., ArangoDB) defined in the compose file.
-
-## Push to a Registry
-
-```bash
-docker tag ortelius/ortelius quay.io/ortelius/ortelius:latest
-docker push quay.io/ortelius/ortelius:latest
-```
-
-Ortelius container images live on [Red Hat Quay](https://quay.io/).
+The existing Compose example assumes a sibling checkout named `ortelius` and references `Dockerfile.Dev` in the frontend. Adjust those paths to your actual checkout names and the actual `Dockerfile.dev` filename before using Compose, and review the networking and credential settings. For production, use the maintained Helm deployment configuration.

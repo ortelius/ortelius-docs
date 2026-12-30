@@ -46,7 +46,7 @@ CVEs without a parseable CVSS vector are assigned `severity_rating: "LOW"` and `
 
 ## How CVEs reach Ortelius
 
-The [`osvdev-job`](../../../integrations/osv-dev/) component continuously syncs the OSV.dev database. See [Sync Vulnerability Data](../../../start-here/sync-vulnerability-data/) for the setup-flow explanation and [Supported Ecosystems](../../../reference/supported-ecosystems/) for which package ecosystems are covered.
+The [`osvdev-job`](/guides/integrations/osv-dev/) component continuously syncs the OSV.dev database. See [Sync Vulnerability Data](/guides/start-here/sync-vulnerability-data/) for the setup-flow explanation and [Supported Ecosystems](/guides/integrations/osv-dev/#supported-ecosystems) for which package ecosystems are covered.
 
 ## How CVEs match your releases
 

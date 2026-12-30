@@ -76,10 +76,10 @@ Reports which SSO providers are currently configured so the frontend can conditi
 { "email": "alice@acme.com" }
 
 // Response 200
-{ "message": "Password reset email sent (not implemented yet)" }
+{ "message": "If that account exists, a reset link has been sent" }
 ```
 
-> **Note:** This endpoint currently accepts requests and returns success but does not send an email or issue a reset token — the flow is a stub pending implementation.
+The email field accepts a username or email address. The response is intentionally generic. For an active account with email configured, a one-hour reset link is sent. Use `POST /auth/reset-password` with `{"token":"<reset token>","password":"<new password>"}`; the response contains the username. The token becomes invalid on password change.
 
 ### GitHub Sign-In & OIDC
 
@@ -251,18 +251,18 @@ The GitHub App integration is separate from GitHub sign-in ([above](#github-sign
 
 ```text
 GET  /github/repos                        (RequireAuth) List repos accessible via the user's App installation
-POST /github/onboard                      (RequireAuth) Import releases + CI-run endpoints for selected repos
+POST /github/onboard                      (RequireAuth) Import release tags and optional GitOps mappings
 GET  /github/search                       Search public repos on GitHub/GitLab by name
 GET  /github/repo                         Fetch metadata for a single public repo
 ```
 
 #### `POST /github/onboard` (RequireAuth)
 
-For each `owner/repo` in the request, fetches releases via the App installation token, creates a `release` document per GitHub release (tag as version), determines `is_public` from repo visibility (drives unauthenticated GraphQL access), and — for each successful GitHub Actions workflow run — creates a `github-actions/<owner>/<repo>` endpoint plus a `sync` record.
+For each `owner/repo` in the request, fetches releases via the App installation token, creates a `release` document per GitHub release (tag as version), determines `is_public` from repo visibility (drives unauthenticated GraphQL access), and records an endpoint sync for the latest release when an explicit GitOps endpoint is supplied. Successful CI runs do not create runtime endpoints.
 
 ```json
 // Request
-{ "repos": ["acme/payment-service", "acme/frontend"] }
+{ "repos": ["acme/payment-service", "acme/frontend"], "repoMappings": {"acme/payment-service":{"gitopsEndpoint":"production/payments"}} }
 
 // Response 200
 { "message": "Processed 4 items via GitHub App", "errors": [] }
@@ -272,10 +272,10 @@ For each `owner/repo` in the request, fetches releases via the App installation 
 
 ```text
 GET    /orgs/:org/status                        Github/GitLab connection status, tracked/hidden repos (org member)
-POST   /orgs/:org/credentials                    Store an encrypted PAT for github|gitlab (RequireRole("owner"))
-DELETE /orgs/:org/credentials/:provider          Remove a stored PAT (RequireRole("owner"))
-POST   /orgs/:org/tracked-repos                  Track a repo under this org via GitOps commit (RequireRole("owner"))
-POST   /orgs/:org/hidden-repos                   Hide a tracked repo from org views without untracking it (RequireRole("owner", "admin"))
+POST   /orgs/:org/credentials                    Store an encrypted PAT for github|gitlab (RequireOrgRole("owner", "admin"))
+DELETE /orgs/:org/credentials/:provider          Remove a stored PAT (RequireOrgRole("owner", "admin"))
+POST   /orgs/:org/tracked-repos                  Track a repo under this org via GitOps commit (RequireOrgRole("owner", "admin", "editor"))
+POST   /orgs/:org/hidden-repos                   Hide a tracked repo from org views without untracking it (RequireOrgRole("owner", "admin", "editor"))
 ```
 
 `GET /orgs/:org/status` never returns raw or encrypted tokens — only booleans (`github_app_connected`, `github_pat_present`, `gitlab_pat_present`) and a derived `github_status` of `app_connected`, `pat_only`, or `not_connected`. Personal access tokens submitted via `POST /orgs/:org/credentials` are encrypted at rest (see `TOKEN_ENCRYPTION_KEY`) and validated immediately after storage, setting `token_status` on the org document.
@@ -347,7 +347,9 @@ POST   /rbac/webhook                    Pull latest rbac.yaml from RBAC_REPO and
 
 All queries support an `org` argument for filtering. Pass an empty string or omit to return data across all orgs (admin only — non-admin users are automatically scoped by their org memberships via the `orgAggregatedReleases` resolver).
 
-### Full Schema
+### Selected schema types and fields
+
+This static reference contains selected types and examples. Use schema introspection on your own instance for the complete deployed schema. See [Products and reporting API](../product-reporting-api/) for newer fields.
 
 ```graphql
 type Query {
@@ -818,7 +820,7 @@ Event type: `release.sbom.created`
 
 The processor fetches the SBOM content by CID via the `SBOMFetcher` interface, then runs the same `ProcessReleaseIngestion` pipeline as `POST /releases`.
 
-> **Implementation status:** The default `SBOMFetcher` (`internal/services.CIDFetcher`) is currently a placeholder that returns an empty component list regardless of `cid` — it does not yet fetch from IPFS or S3. See [`events/Kafka Event Schema.md`](../events/Kafka%20Event%20Schema/) for full field documentation.
+> **Implementation status:** The default `SBOMFetcher` (`internal/services.CIDFetcher`) is currently a placeholder that returns an empty component list regardless of `cid` — it does not yet fetch from IPFS or S3. See [`events/Kafka Event Schema.md`](#kafka-event-schema) for full field documentation.
 
 ---
 

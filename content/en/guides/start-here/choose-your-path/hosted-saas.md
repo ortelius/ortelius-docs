@@ -10,7 +10,7 @@ aliases:
   - /guides/initial-setup/choose-your-path/hosted-saas-signup/
 ---
 
-The hosted version at **[app.deployhub.com](https://app.deployhub.com)** requires no infrastructure setup. Sign up, connect GitHub, and you have real vulnerability data within minutes.
+The hosted version at **[app.deployhub.com](https://app.deployhub.com)** requires no infrastructure setup. Explore public software without an account, or sign up to monitor your own inventory. Data availability depends on connected repositories and configured scanning jobs.
 
 This is the right choice if:
 
@@ -27,6 +27,6 @@ This is the right choice if:
 
 > **Note:** If your organization already exists in the system, you'll see a conflict message with the org admin's email address. Contact them directly to be added.
 
-Alternatively, click **Create New Account** directly on the login page. Either way, after activating your account you'll land on the **Welcome** page, which already has sample data loaded — see [Quick Tour with Sample Data](../../quick-tour-with-sample-data/).
+Alternatively, click **Create New Account** directly on the login page. Either way, after activating your account you'll land on the **Welcome** page, where you can select repositories or add public software — see [Quick Tour with Sample Data](../../quick-tour-with-sample-data/).
 
 Next: [Log In for the First Time](../../log-in-for-the-first-time/).

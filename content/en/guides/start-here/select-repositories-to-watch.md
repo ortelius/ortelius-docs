@@ -9,21 +9,19 @@ aliases:
   - /guides/userguide/repository-onboarding/
 ---
 
-Once GitHub is connected, choose which repositories Ortelius should actually onboard.
+## Private repositories
 
-## From the Welcome page
+On Welcome, after connecting the GitHub App:
 
-1. Check the boxes next to the repos you want and click **Import Selected**.
-2. Or, **favorite a public repo by name** *(optional)*: search by name or `owner/repo` (GitHub or GitLab) and click **Add to Favorites** — useful for public repos you don't have GitHub access to yourself.
-3. Click **Go to Organizations** at the bottom of the Welcome page — your tracked repos and their security posture appear in the Organizations and Dashboard views.
+1. Select repositories from the authorized list.
+2. For GitOps repositories, optionally enter the runtime endpoint where the software is deployed. Leave this empty for a repository without a deployment mapping.
+3. Click **Save Selected Repositories**. Review any errors.
+4. Click **Finish & View Organizations** to return to My Software.
 
-## From Profile → GitHub Integration
+You can return to Welcome to change a mapping on an imported repository. Saved mapping changes apply to subsequently scanned releases. The backend imports GitHub release tags and persists the selected mappings for the scanner. A successful workflow run alone is not a runtime deployment.
 
-You can also pick which of your installed repositories to onboard from **Profile → GitHub Integration**. For each selected `owner/repo`, Ortelius:
+## Public repositories
 
-1. **Fetches GitHub Releases** for the repo and creates a `release` record per release tag (version = tag name; visibility is set from the repo's public/private status).
-2. **Fetches recent GitHub Actions workflow runs** and, for each run that completed successfully, creates a `github-actions/<owner>/<repo>` endpoint and a sync record (release version = first 7 characters of the run's head commit SHA).
+In Discover Software, use **Start Monitoring** on an existing organization. To register software not yet tracked, use **Add Organization** and the public repository search on Welcome. Search by project or owner/repository name, select GitHub or GitLab, and use **Add to My Software**. Repositories are grouped by their upstream owner.
 
-This gives you a release and deployment timeline for the repo. Repeated onboarding calls simply re-run this same import — onboarding itself does not attach an SBOM, inspect container images, or fetch an OpenSSF Scorecard. A separate, optionally-deployed scanner component provides those capabilities automatically — see [Attach or Discover SBOMs](../attach-or-discover-sboms/).
-
-Next: [Verify Your Data](../verify-your-data/).
+The scanner must run to discover or attach SBOMs and refresh release data. See [Verify Your Data](../verify-your-data/).

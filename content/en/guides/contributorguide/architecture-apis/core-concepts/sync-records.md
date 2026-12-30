@@ -63,4 +63,4 @@ stateDiagram-v2
 
 **Root Discovery Tracking**: `root_introduced_at` tracks the earliest time a CVE was first seen for a given `(endpoint, release_name)` pair across version upgrades. MTTR is calculated as `remediated_at − root_introduced_at`, so upgrading from v1 to v2 without fixing a CVE doesn't reset the clock.
 
-**`disclosed_after_deployment`**: set to `true` when `cve.published > root_introduced_at` — these are CVEs that weren't publicly known when the software was first deployed, and are usually the most operationally urgent category. This is what powers the **Post-Deploy CVEs** card on your dashboard — see [Executive Summary Cards](../../../using-ortelius/read-your-dashboard/executive-summary-cards/).
+**`disclosed_after_deployment`**: set to `true` when `cve.published > root_introduced_at` — these are CVEs that weren't publicly known when the software was first deployed, and are usually the most operationally urgent category. This is what powers the **Post-Deploy CVEs** card on your dashboard — see [Executive Summary Cards](/guides/using-ortelius/read-your-dashboard/executive-summary-cards/).

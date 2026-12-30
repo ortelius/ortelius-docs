@@ -7,20 +7,13 @@ description: >
   The three kinds of data Ortelius needs, and where each one comes from.
 ---
 
-Before connecting anything, it helps to know what "having data" in Ortelius actually means. There are three layers, and each one arrives a different way:
+Ortelius combines independent sources of evidence.
 
-## 1. Release and deployment metadata
+1. **Release metadata:** GitHub App import, configured public/private repository tracking, or release API ingestion records published versions.
+2. **SBOMs:** a configured release scanner discovers or generates SBOMs, or an integration submits them with releases. Package URLs and versions support vulnerability matching.
+3. **Vulnerability intelligence:** the OSV ingestion job refreshes advisories independently of builds. Newly disclosed advisories can be linked to existing SBOMs.
+4. **Deployment mappings:** an explicit version-to-endpoint mapping, a GitOps repository mapping, or a deployment integration creates sync records. CI success is not proof of runtime deployment.
 
-Comes from connecting GitHub (or GitLab) — see [Connect GitHub](../connect-github/) and [Select Repositories to Watch](../select-repositories-to-watch/). This gives you release records and, for successful CI runs, deployment/endpoint records. On its own, this does **not** include vulnerability data.
+Data is correlated in the backend. Ortelius does not contact the mapped endpoints to verify their state. Publication data alone is enough for post-release reporting; post-deployment reporting additionally requires valid sync evidence.
 
-## 2. SBOM data
-
-Needed for CVE matching. Reaches Ortelius automatically through a scanner component (typically [`relscanner-job`](https://github.com/ortelius/relscanner-job)), with no changes required to your CI/CD pipeline. See [Attach or Discover SBOMs](../attach-or-discover-sboms/).
-
-## 3. Vulnerability (CVE) data
-
-Refreshed from the OSV.dev database on a schedule, independent of your own repositories, by the [`osvdev-job`](https://github.com/ortelius/osvdev-job) component. See [Sync Vulnerability Data](../sync-vulnerability-data/).
-
-Ortelius correlates all three: it matches the packages listed in your SBOMs against the vulnerability intelligence ingested from OSV.dev, then tracks each match against the endpoint(s) where that release is actually deployed.
-
-Continue to [Connect GitHub](../connect-github/) to start bringing in your own data.
+See [Attach or Discover SBOMs](../attach-or-discover-sboms/), [Sync Vulnerability Data](../sync-vulnerability-data/), and [Track Deployments](../track-deployments/).

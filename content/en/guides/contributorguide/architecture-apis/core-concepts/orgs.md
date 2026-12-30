@@ -11,26 +11,15 @@ An **Org** is the top-level tenant boundary in Ortelius. Every release, endpoint
 
 ## Org Isolation
 
-Queries filter by the requesting user's `orgs[]` array. Users with an empty `orgs: []` array have **global access** — the pattern used for system administrators.
+Queries filter by the requesting user's `orgs[]` array. Public releases are available through public queries; private data access depends on authenticated membership and the resolver’s access checks.
 
 Org names are normalized to **lowercase** throughout the system. `display_name` preserves original casing for display purposes.
 
-## Role Hierarchy
+## Resource-scoped roles
 
-User role is stored on the user document and is the **highest role** the user holds across all org memberships.
+Organization membership records a role per organization (`org_roles` on the user), with legacy fallback to the account-level role. UI labels are Administrator (`owner`, legacy `admin`), Contributor (`editor`) and Viewer (`viewer`). Administrators manage members; Contributors edit inventories; Viewers read. Product membership is an independent role assignment. Do not infer privileges in a particular organization solely from the account-level role.
 
-```text
-owner → admin → editor → viewer
-```
-
-| Role       | Key Permissions                               |
-|------------|-------------------------------------------------|
-| **owner**  | Full access + org deletion                    |
-| **admin**  | Full access + user management                 |
-| **editor** | Upload releases, upload SBOMs, sync endpoints |
-| **viewer** | Read-only                                     |
-
-To invite people into your org day-to-day, see [Invite Your Team](../../../using-ortelius/invite-your-team/). To manage orgs and roles as an ongoing admin task, see [Manage Organizations](../../../configure-ortelius/manage-organizations/) and [Manage Users and Roles](../../../configure-ortelius/manage-users-and-roles/).
+See [Manage Users and Roles](/guides/configure-ortelius/manage-users-and-roles/).
 
 ## GitOps RBAC (Peribolos-style)
 
@@ -63,6 +52,6 @@ RBAC is applied at three points:
 
 Users not present in the YAML are set to `is_active: false, status: removed` on the next sync — they are not deleted.
 
-> **Deployment prerequisite:** Signup requires `RBAC_REPO` and `RBAC_REPO_TOKEN` to be configured. If neither is set, the system falls back to `RBAC_CONFIG_PATH` (a local file path). If no RBAC source is configured, the signup endpoint returns a 500. Bootstrap the first admin user via `ADMIN_USERNAME` / `ADMIN_PASSWORD` environment variables instead — see [Self-Hosted Installation](../../../start-here/choose-your-path/self-hosted/).
+> **Deployment prerequisite:** Signup requires `RBAC_REPO` and `RBAC_REPO_TOKEN` to be configured. If neither is set, the system falls back to `RBAC_CONFIG_PATH` (a local file path). If no RBAC source is configured, the signup endpoint returns a 500. Bootstrap the first admin user via `ADMIN_USERNAME` / `ADMIN_PASSWORD` environment variables instead — see [Self-Hosted Installation](/guides/start-here/choose-your-path/self-hosted/).
 
-This GitOps RBAC model is specific to self-hosted deployments; the hosted SaaS manages orgs and roles entirely through the UI and API described in [Configure Ortelius](../../../configure-ortelius/).
+This GitOps RBAC model is specific to self-hosted deployments; the hosted SaaS manages orgs and roles entirely through the UI and API described in [Configure Ortelius](/guides/configure-ortelius/).

@@ -7,12 +7,6 @@ description: >
   What it means for a release to be "deployed" in Ortelius.
 ---
 
-A **deployment**, in Ortelius' data model, is expressed as a [sync record](../sync-records/) connecting a specific [release](../releases/) to a specific [endpoint](../endpoints/) at a point in time. There's no separate "deployment" collection — the sync record itself is the deployment event.
+A deployment is represented by a [sync record](../sync-records/) connecting a particular [release](../releases/) version to an [endpoint](../endpoints/). Sync records reflect evidence supplied to Ortelius, not live network inspection.
 
-## Where deployment data comes from
-
-- GitHub Actions workflow runs, captured when you [connect GitHub](../../../start-here/connect-github/)
-- The [`relscanner-job`](../../../integrations/deployment-tracking-github-gitlab/) scanner, for GitHub/GitLab CI pipelines
-- The [GKE deployment tracker](../../../integrations/deployment-tracking-gke/), for Google Kubernetes Engine, via Cloud Audit Logs
-
-See [Track Deployments](../../../start-here/track-deployments/) for the setup-flow explanation, and [Review Deployment and DORA Metrics](../../../using-ortelius/review-deployment-and-dora-metrics/) for how this data shows up on your dashboard.
+Inputs include manual product mappings, GitOps repository mappings and external deployment integrations using the sync API. A published release or successful CI workflow alone does not create a runtime deployment. When a mapping is removed, its history is retained. See [Track Deployments](/guides/start-here/track-deployments/).

@@ -11,7 +11,7 @@ Ortelius connects to GitHub via a **GitHub App** installation, which grants acce
 
 ## User-facing flow
 
-1. From the **Welcome** page or **Profile → Connect GitHub**, the user is redirected to GitHub to install the Ortelius GitHub App.
+1. From the **Welcome → Connect to Your Private Repo** or **Profile → GitHub Integration → Connect GitHub Account**, the user is redirected to GitHub to install the Ortelius GitHub App.
 2. The user selects which repositories to grant access to.
 3. GitHub redirects back to Ortelius with the installation connected, and the installation ID is stored against the user (and optionally the org).
 
@@ -35,8 +35,8 @@ GITHUB_PRIVATE_KEY="-----BEGIN RSA PRIVATE KEY-----\n..."
 
 ## Org-level tokens as an alternative
 
-An org owner can instead store a GitHub or GitLab personal access token directly on the org via `POST /api/v1/orgs/:org/credentials`, encrypted at rest with `TOKEN_ENCRYPTION_KEY`. See [Manage Organizations](../../../configure-ortelius/manage-organizations/).
+An organization Administrator can instead store a GitHub or GitLab personal access token directly on the org via `POST /api/v1/orgs/:org/credentials`, encrypted at rest with `TOKEN_ENCRYPTION_KEY`. See [Manage Organizations](../../../configure-ortelius/manage-organizations/).
 
 ## "Sign in with GitHub" is separate
 
-This App-installation flow is independent of the "Sign in with GitHub" OAuth login button, which is purely for authentication and configured via `GITHUB_OAUTH_CLIENT_ID` / `GITHUB_OAUTH_CLIENT_SECRET` / `GITHUB_OAUTH_REDIRECT_URL`. See the [Architecture Guide](../../../developer-resources/core-concepts/architecture-guide/#optional-integrations) for the full environment variable reference.
+This App-installation flow is independent of the "Sign in with GitHub" OAuth login button, which is purely for authentication and configured via `GITHUB_OAUTH_CLIENT_ID` / `GITHUB_OAUTH_CLIENT_SECRET` / `GITHUB_OAUTH_REDIRECT_URL`. See the [Architecture Guide](/guides/contributorguide/architecture-apis/core-concepts/architecture-guide/#optional-integrations) for the full environment variable reference.

@@ -17,7 +17,7 @@ Ask your platform team whether this is deployed alongside your backend — that'
 
 ## Building custom tooling
 
-If you're integrating with Ortelius programmatically, `POST /api/v1/releases` also accepts an SBOM directly — see the [REST API Reference](../../developer-resources/rest-api-reference/) — but this isn't something you need to add to your CI/CD pipeline for normal use; the scanner components above cover that.
+If you're integrating with Ortelius programmatically, `POST /api/v1/releases` also accepts an SBOM directly — see the [REST API Reference](/guides/contributorguide/architecture-apis/rest-api-reference/) — but this isn't something you need to add to your CI/CD pipeline for normal use; the scanner components above cover that.
 
 ## Where SBOMs can come from
 

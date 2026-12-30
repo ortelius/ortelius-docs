@@ -149,3 +149,5 @@ export DRY_RUN=true
 export LOOKBACK_MINUTES=60
 # invoke via functions-framework or a local HTTP server
 ```
+
+> Integration note: this component is maintained in a separate repository. Deployment settings and scan cadence depend on the installed version; consult its README and chart before configuring it.

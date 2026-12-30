@@ -8,7 +8,7 @@ description: >
 
 ## Getting Started
 
-The Ortelius backend ([ortelius/ortelius](https://github.com/ortelius/ortelius)) is written in Go. [Visual Studio Code](https://code.visualstudio.com/) is the recommended editor for all backend work.
+The Ortelius backend ([ortelius/backend](https://github.com/ortelius/backend)) is written in Go. [Visual Studio Code](https://code.visualstudio.com/) is the recommended editor for all backend work.
 
 ## Prerequisites
 
@@ -36,8 +36,8 @@ Install these from the Extensions panel (`Ctrl+Shift+X`):
 1. Clone the repo:
 
    ```bash
-   git clone https://github.com/ortelius/ortelius.git
-   cd ortelius
+   git clone https://github.com/ortelius/backend.git
+   cd backend
    ```
 
 2. Open in VS Code:
@@ -57,8 +57,9 @@ Install these from the Extensions panel (`Ctrl+Shift+X`):
 5. Copy and configure the environment file:
 
    ```bash
-   cp .env.example .env
-   # Edit .env and set ARANGO_HOST, ARANGO_PORT, ARANGO_DB as needed
+   touch .env
+   # Set ARANGO_HOST, ARANGO_PORT, ARANGO_USER, ARANGO_PASS, MS_PORT and JWT_SECRET.
+   # Keep this file local and out of Git.
    ```
 
    Minimum environment variables:
@@ -67,16 +68,18 @@ Install these from the Extensions panel (`Ctrl+Shift+X`):
    export ARANGO_HOST=localhost
    export ARANGO_PORT=8529
    export ARANGO_USER=root
-   export ARANGO_DB=ortelius
+   export ARANGO_PASS=local-dev-password
+   export MS_PORT=3000
+   export JWT_SECRET="$(openssl rand -hex 32)"
    ```
 
 ## Start ArangoDB
 
 ```bash
-docker run -it --rm -e ARANGO_NO_AUTH=1 -p 8529:8529 -v $HOME/arangodb:/var/lib/arangodb3 arangodb
+docker run --rm -e ARANGO_ROOT_PASSWORD=local-dev-password -p 127.0.0.1:8529:8529 arangodb:3.12
 ```
 
-The ArangoDB Web UI is available at `http://localhost:8529`. No authentication is required.
+The ArangoDB Web UI is available at `http://localhost:8529`. Use the local development credentials; never expose this database publicly.
 
 ## Running and Debugging
 

@@ -27,7 +27,7 @@ Dashboard metrics are designed to support reporting against common frameworks, i
 
 ## Open source contributors
 
-Ortelius is itself an open-source project under the Continuous Delivery Foundation. If you'd rather build and extend the platform than adopt it as a user, see the [Developer Resources](../../developer-resources/) section, starting with the [Contributor Guide](../../developer-resources/contributor-guide/).
+Ortelius is itself an open-source project within the OpenSSF Vulnerability Disclosures Working Group. If you'd rather build and extend the platform than adopt it as a user, see the [Contributor Guide](/guides/contributorguide/) section, starting with the [Contributor Guide](/guides/contributorguide/).
 
 ## Not sure yet?
 

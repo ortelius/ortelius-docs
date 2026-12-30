@@ -7,23 +7,14 @@ description: >
   Ongoing user administration beyond the initial invite.
 ---
 
-For inviting your first colleagues, see [Invite Your Team](../../using-ortelius/invite-your-team/). This page covers ongoing administration.
+Use **User Roles** to view membership of My Software organizations and My Products. Administrators can add people, select roles and remove access; Contributors and Viewers cannot administer other users.
 
-## Roles
+| UI role | Stored API role | Access |
+|---|---|---|
+| Administrator | `owner` (legacy `admin` also has administrator rights in the UI) | Manage the organization or product, its membership and software inventory. |
+| Contributor | `editor` | Maintain software inventories and product tech stacks, including permitted deployment mappings. Cannot manage users. |
+| Viewer | `viewer` | Read the associated inventory, reports and vulnerability information; no edits to shared resources. |
 
-| Role       | Can do                                                                                    |
-|------------|-----------------------------------------------------------------------------------------|
-| **Owner**  | Everything, including managing billing and deleting the org                             |
-| **Admin**  | Everything except billing — invite users, manage roles, access all resources            |
-| **Editor** | Upload releases, upload SBOMs, sync endpoints — the right role for CI/CD service accounts |
-| **Viewer** | Read-only — dashboards, CVE details, endpoint status                                    |
+Roles are scoped to each organization or product. An account may hold different roles in different resources. Public catalog access does not require a role. Personal monitoring preferences are separate from editing shared resources. Product creators retain their Administrator role. Private release visibility still depends on authorized access.
 
-A user's stored role is the **highest** role they hold across any org membership. See [Orgs](../../developer-resources/core-concepts/orgs/) for the full role hierarchy model.
-
-## Self-hosted: GitOps RBAC
-
-If you're self-hosting, users and roles can instead be managed declaratively in a Git-backed `rbac.yaml` file rather than through the UI. See [Orgs → GitOps RBAC](../../developer-resources/core-concepts/orgs/#gitops-rbac-peribolos-style) for the format and how it's applied.
-
-## User Management API
-
-For programmatic user administration (admin-only), see the [Users API](../../developer-resources/rest-api-reference/users-api/).
+See [Invite Your Team](/guides/using-ortelius/invite-your-team/) for new accounts and product sharing. For self-hosted Git-backed organization RBAC, see [Orgs](/guides/contributorguide/architecture-apis/core-concepts/orgs/). The system-level administration API is separate from resource membership; see [API Reference](/guides/contributorguide/architecture-apis/rest-api-reference/).

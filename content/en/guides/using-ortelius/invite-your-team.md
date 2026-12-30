@@ -9,17 +9,12 @@ aliases:
   - /guides/userguide/invite-your-team/
 ---
 
-As an org owner or admin, go to your organization settings to invite colleagues.
+## Invite to an organization
 
-Each invited user receives an email with a link to set their password. Links expire after **48 hours**. If a link expires, an admin can resend it.
+Open **User Roles** from My Software, select the organization, and use the invitation form as an Administrator. Enter a username, email address for a new account, and a role. Existing accounts can be added directly. New users receive a link to set their password; the link expires after 48 hours. Pending invitations can be resent or copied if necessary. Handle invitation links as credentials.
 
-When choosing a role, use the minimum necessary:
+## Share a product
 
-| Role       | Can do                                                                                    |
-|------------|---------------------------------------------------------------------------------------------|
-| **Owner**  | Everything, including managing billing and deleting the org                               |
-| **Admin**  | Everything except billing — invite users, manage roles, access all resources              |
-| **Editor** | Upload releases, upload SBOMs, sync endpoints — the right role for CI/CD service accounts |
-| **Viewer** | Read-only — dashboards, CVE details, endpoint status                                      |
+Open the product's **User Roles**, enter an existing Ortelius username, select a role and click **Invite**. Product sharing does not create a new account: invite the person to an organization first or ask them to sign up. Product membership and organization membership are separate, and sharing a product does not itself grant access to private releases belonging to other organizations.
 
-For ongoing user and role management beyond the initial invite, see [Manage Users and Roles](../../configure-ortelius/manage-users-and-roles/).
+See [Manage Users and Roles](/guides/configure-ortelius/manage-users-and-roles/) for permissions.

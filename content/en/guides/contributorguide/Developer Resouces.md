@@ -24,9 +24,9 @@ The following tools are needed to contribute to Ortelius code or documentation.
 
 ### Backend Development (Go)
 
-The backend lives at [ortelius/ortelius](https://github.com/ortelius/ortelius) and is written in Go.
+The backend lives at [ortelius/backend](https://github.com/ortelius/backend) and is written in Go.
 
-- [Install Go](https://go.dev/dl/) (1.21 or later recommended)
+- [Install Go](https://go.dev/dl/) (use the version in backend/go.mod; 1.26.10 at the reviewed commit)
 - Install the [Go extension for VS Code](https://marketplace.visualstudio.com/items?itemName=golang.Go)
 - Install dependencies: `go mod download`
 - Run locally: `go run .`
@@ -36,9 +36,9 @@ The backend lives at [ortelius/ortelius](https://github.com/ortelius/ortelius) a
 
 The frontend lives at [ortelius/frontend](https://github.com/ortelius/frontend) and is built with Node.js and Next.js.
 
-- [Install Node.js](https://nodejs.org/) (LTS version recommended)
-- Install dependencies: `npm install`
-- Run dev server: `npm run dev` — available at `http://localhost:3000`
+- [Install Node.js](https://nodejs.org/) (Node 24 used by the frontend Dockerfile)
+- Install dependencies: `npm ci`
+- Run dev server: `npm run dev` — available at `http://localhost:4000`
 - Build for production: `npm run build`
 
 ### Testing Environment
@@ -54,7 +54,7 @@ To set up a local runtime test environment you will need:
 
    ```
    
-   docker run -it --rm -e ARANGO_NO_AUTH=1 -p 8529:8529 -v $HOME/arangodb:/var/lib/arangodb3 arangodb
+   docker run --rm -e ARANGO_ROOT_PASSWORD=local-dev-password -p 127.0.0.1:8529:8529 arangodb:3.12
    ```
 
 The database will be accessible at `http://localhost:8529`:

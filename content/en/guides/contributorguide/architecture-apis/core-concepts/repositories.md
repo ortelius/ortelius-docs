@@ -17,10 +17,10 @@ A **repository** itself isn't a first-class stored object in Ortelius — instea
 }
 ```
 
-A repo gets tracked one of three ways, corresponding to the three onboarding passes described in [Select Repositories to Watch](../../../start-here/select-repositories-to-watch/) and [Deployment Tracking Using GitHub and GitLab](../../../integrations/deployment-tracking-github-gitlab/):
+A repo gets tracked one of three ways, corresponding to the three onboarding passes described in [Select Repositories to Watch](/guides/start-here/select-repositories-to-watch/) and [Deployment Tracking Using GitHub and GitLab](/guides/integrations/deployment-tracking-github-gitlab/):
 
 1. Connected via the GitHub App installation
 2. Explicitly tracked at the org level (`org.tracked_repos`)
-3. Publicly favorited by any user, system-wide
+3. Public repositories registered system-wide for scanning
 
-See [GitHub Integration](../../../integrations/github-integration/) and [GitLab Integration](../../../integrations/gitlab-integration/) for the full connection reference.
+See [GitHub Integration](/guides/integrations/github-integration/) and [GitLab Integration](/guides/integrations/gitlab-integration/) for the full connection reference.

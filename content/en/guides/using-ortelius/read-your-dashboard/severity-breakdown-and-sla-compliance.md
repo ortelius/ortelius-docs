@@ -18,4 +18,4 @@ A table segmented by Critical, High, Medium, and Low with six columns per row:
 | **Oldest**         | Max open age — the single oldest unresolved CVE at this severity                        |
 | **% > SLA**        | (Open > SLA / Total Open) × 100 — how many open CVEs have already breached the deadline |
 
-See [Review SLA Status](../../review-sla-status/) for how to act on this table, and [SLA Reference](../../../reference/sla-reference/) for the underlying targets.
+See [Review SLA Status](../../review-sla-status/) for how to act on this table, and [SLA Reference](/guides/configure-ortelius/configure-sla-policy/) for the underlying targets.

@@ -21,7 +21,7 @@ The Ortelius Continuous Security Intelligence solution is an open-source project
 
 The mission of the Ortelius community is to expose weak links in the software supply chain by continuously gathering and analyzing software supply chain intelligence introduced across the DevOps pipeline. Generating security insights like SBOMs is not enough to harden your software supply chain. Consumption and analysis of the data is needed to rapidly respond to supply chain threats.
 
-Ortelius is managed by the [Continuous Delivery Foundation](https://cd.foundation) a specialty foundation under the Linux Foundation.
+Ortelius is an open-source project in the [OpenSSF](https://openssf.org/) Vulnerability Disclosures Working Group, part of the Linux Foundation.
 
 ## What is in this Guide?
 

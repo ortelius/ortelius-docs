@@ -7,14 +7,16 @@ description: >
   The five headline metrics at the top of the dashboard.
 ---
 
-Five cards give you the headline numbers at a glance:
+CVE Metrics provides release and, where applicable, deployed-endpoint lifecycle measurements over the rolling reporting window.
 
-| Card                         | What it means                                                                     | Calculation                                                                                                                                                  |
-|------------------------------|-------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Total New CVEs**           | Total vulnerabilities detected within the rolling 180-day window                  | CVEs where Detected Date is within the last 180 days                                                                                                         |
-| **Post-Deploy CVEs**         | Currently open CVEs that were disclosed *after* the software was already deployed | Open CVEs where Disclosure Date > Deployment date                                                                                                            |
-| **MTTR (Pre + Post Deploy)** | Average days to remediate across all endpoint CVEs fixed in the period            | Σ(Fix Date − First Introduced Date) / Total Fixed CVEs                                                                                                       |
-| **MTTR (Post-Deploy)**       | Average days to remediate for post-deployment CVEs only                           | Σ(Fix Date − First Introduced Date) / Total Fixed Post-Deploy CVEs. Clock starts at `root_introduced_at` — the first known version where the CVE was present |
-| **% Open > SLA**             | Percentage of open CVEs exceeding their severity-based SLA                        | (Count of Open CVEs > SLA / Total Open CVEs) × 100                                                                                                           |
+| Card | Interpretation |
+|---|---|
+| Total New CVEs | New detections during the 180-day window. |
+| Post-Deploy CVEs | Open findings with disclosure date later than the recorded deployment. |
+| Open at Release | Net new minus fixed release findings in the rolling window, as described by the UI. |
+| MTTR (Pre + Post Deploy) | Mean days to fix endpoint findings, from first introduction, for fixes in the window. |
+| MTTR (Release) | Mean days from first introduction to fix in release history, regardless of deployment. |
+| MTTR (Post-Deploy) | Mean days to fix post-deployment findings. |
+| % Open > SLA | Share of open findings beyond the applicable target. |
 
-See [SLA Reference](../../../reference/sla-reference/) for how SLA targets are defined per severity.
+The visible cards depend on whether deployment metrics are enabled. An unavailable or incomplete data source is not a clean bill of health. See [SLA Reporting Targets](/guides/configure-ortelius/configure-sla-policy/).

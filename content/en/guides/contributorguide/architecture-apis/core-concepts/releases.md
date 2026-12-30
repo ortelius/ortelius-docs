@@ -36,8 +36,8 @@ Releases are deduplicated by the composite key `(name, version, contentsha)`, wh
 
 ## How releases get created
 
-- Automatically, from GitHub Releases or successful GitHub Actions workflow runs, when you [connect GitHub](../../../start-here/connect-github/)
-- Automatically, by the [`relscanner-job`](../../../integrations/deployment-tracking-github-gitlab/) scanner component
-- Directly via `POST /api/v1/releases` — see the [REST API Reference](../rest-api-reference/releases-api/)
+- Automatically, from GitHub Releases (not successful CI runs alone), when you [connect GitHub](/guides/start-here/connect-github/)
+- Automatically, by the [`relscanner-job`](/guides/integrations/deployment-tracking-github-gitlab/) scanner component
+- Directly via `POST /api/v1/releases` — see the [REST API Reference](/guides/contributorguide/architecture-apis/rest-api-reference/)
 
 See [How Ortelius Objects Relate](../how-ortelius-objects-relate/) for how a release connects to SBOMs and CVEs.

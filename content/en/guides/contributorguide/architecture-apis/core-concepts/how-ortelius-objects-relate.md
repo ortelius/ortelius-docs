@@ -172,4 +172,4 @@ On each `POST /api/v1/releases`:
 7. Validate each candidate with `util.IsVersionAffected` (ecosystem-specific parsers)
 8. Batch-insert `release2cve` materialized edges
 
-The same pipeline runs for releases ingested via Kafka (`release.sbom.created` events) — there is no divergence between the REST and event-driven paths. See the [REST API Reference](../rest-api-reference/) for the full endpoint and event schema.
+The same pipeline runs for releases ingested via Kafka (`release.sbom.created` events) — there is no divergence between the REST and event-driven paths. See the [REST API Reference](/guides/contributorguide/architecture-apis/rest-api-reference/) for the full endpoint and event schema.
