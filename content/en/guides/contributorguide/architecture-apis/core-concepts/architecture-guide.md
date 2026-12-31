@@ -255,7 +255,7 @@ Rate limiting is on the roadmap and not yet implemented. Deploy behind a reverse
 
 ## Getting a basic instance running
 
-For the minimal steps to get a backend running against a local database, see [Self-Hosted](/guides/start-here/choose-your-path/self-hosted/) in Start Here.
+For the minimal steps to get a backend running against a local database, see [Self-Hosted](/guides/start-here/choose-your-path/self-hosted/) in Introduction.
 
 ## Optional Integrations
 

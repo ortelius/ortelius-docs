@@ -1,6 +1,6 @@
 ---
-title: "Start Here"
-linkTitle: "Start Here"
+title: "Introduction"
+linkTitle: "Introduction"
 weight: 10
 type: guides
 description: >

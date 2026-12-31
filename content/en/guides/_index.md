@@ -10,7 +10,7 @@ Ortelius is an open-source, agentless software security intelligence platform. I
 
 **Discover Software** is available without an account. Sign in to build **My Software**, organize internal and public components into **My Products**, and share them with your team.
 
-- [Start Here](start-here/) — explore the catalog, connect repositories and verify data.
+- [Introduction](start-here/) — explore the catalog, connect repositories and verify data.
 - [Using Ortelius](using-ortelius/) — monitor software, build products, map endpoints and investigate exposure.
 - [Configure Ortelius](configure-ortelius/) — administer access, repository settings and SLA interpretation.
 - [Integrations](integrations/) — connect external data sources.
