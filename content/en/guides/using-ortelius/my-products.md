@@ -1,31 +1,59 @@
 ---
-title: "Build Products"
-linkTitle: "Build Products"
-weight: 2
+title: "My Products"
+linkTitle: "My Products"
+weight: 3
 type: guides
 description: >
-  Create collections of public and private components, choose versions and review suggestions.
+  Product tech stacks: what they are for, how to build one and how to share it.
 ---
 
-A product is a collection of software release selections that represents a technology stack. Unlike My Software, which groups monitored organizations, products select components across organizations, including internal and public software.
+## What it is for
 
-## Create and populate a product
+A product is a collection of software components that together make up something you build or run: its **tech stack**. Use a product to see vulnerabilities for that whole stack in one place.
 
-1. Open **My Products** (or **Add/View Products** from My Software).
-2. Select **Add Product**, enter a name and optional description, and select **Create Product**.
-3. Under **Add components**, search by organization, name or version. Select a version and click **Add**. Use this search for components that suggestions miss.
-4. Review the product Tech Stack table, grouped by organization. Expand the vulnerability summary and open component details as needed.
+| | [My Software](../my-software/) | My Products |
+| --- | --- | --- |
+| Groups by | Organization (repository owner) | Your own choice |
+| Contains | Everything Ortelius tracks for the organization | Only the components you select, from any organization |
+| Versions | All tracked releases | One version, or `@latest`, per component |
+| Sharing | A personal monitoring list | Shared with users you invite, with roles |
 
-Choose a specific version to pin the selection, or `@latest` to follow the newest recorded release automatically. Change a selection using **Change** in the search results. A product has one selection per component name. Removing a component from a product is not deleting the upstream software.
+## Create a product
 
-## Suggested additions
+1. Open **My Products**, or select **Add/View Products** in My Software.
+2. Select **Add Product**, enter a name and an optional description, and select **Create Product**.
+3. Under **Add components**, search by organization, name or version.
+4. Choose a version and select **Add**.
 
-After adding a component with an SBOM, select **Suggest components** or scroll to **Suggested Additions to Your Product Tech Stack**. Review recommendations inferred from its packages, including available releases and public repositories that are not yet tracked. For an available recommendation, choose the version and add it. For an untracked recommendation, register it for scanning; an entry may remain pending until release data is available. Missing or ambiguous package-to-repository mappings can prevent suggestions, so review completeness manually.
+Choose a specific version to pin it, or `@latest` to follow the newest recorded release. A product holds one version of each component; use **Change** to pick another. Removing a component from a product does not delete the software.
 
-## Deployments and reports
+## Read the figures
 
-Select available components and use **Add/Change Endpoint** to record where their resolved versions are deployed. Following `@latest` in the product does not automatically deploy a new version or prove it has reached an endpoint. Maintain deployment records independently.
+Each product card adds up the vulnerability figures of its components and counts each endpoint once. Open the product to see its tech stack table and the details of each component.
 
-Use **Published Releases and Deployments**, **Post-Deployment CVE Exposure**, and **CVE Metrics** to investigate the product. Reports can aggregate by component name across organizations; a product selection is not an immutable product SBOM or a guarantee that all report rows are restricted to its pinned versions.
+From the product page you can open **Published Releases and Deployments**, post-deployment CVE exposure and **CVE Metrics**. Reports can group by component name across versions, so do not treat a report as an exact SBOM of the product.
 
-Use **User Roles** to share the product with existing Ortelius users. See [Manage Users and Roles](/guides/configure-ortelius/manage-users-and-roles/).
+## Find missing components
+
+**Suggest components** reads the SBOMs of the components already in the product.
+
+- **Ready to Add:** components Ortelius already tracks. Choose a version and select **Add to product**.
+- **Expand Your Tech Stack Coverage:** source repositories Ortelius does not track yet. **Add to tech stack and start monitoring** registers the repository for [scanning](../scanning-process/). It shows **Awaiting first scan** until its data arrives.
+
+Suggestions include only packages whose source repository can be identified, so review the stack yourself.
+
+## Record deployments
+
+Select components in the table, then **Add/Change Endpoint**. Following `@latest` does not deploy anything and does not show that a new version reached an endpoint. See [Map Software to Endpoints](../map-endpoints/).
+
+## Share a product
+
+Open **User Roles** and invite a user who already has an Ortelius account.
+
+| Role | Can do |
+| --- | --- |
+| Administrator | Manage the product, invite users and change roles, delete the product |
+| Contributor | Build and maintain the tech stack. Cannot manage users. |
+| Viewer | View the product and its vulnerabilities. Cannot make changes. |
+
+**Delete Product**, on the card menu, removes the tech stack and sharing for everyone and cannot be undone.

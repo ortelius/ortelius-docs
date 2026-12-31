@@ -13,44 +13,31 @@ The OSV Loader (`osvdev-job`) is a Kubernetes CronJob that continuously synchron
 
 ## What It Does
 
-On each run the loader fetches the full list of ecosystems published by osv.dev, then for each ecosystem downloads and processes the vulnerability feed. For every new or updated entry it:
+On each run the loader takes the distinct package URLs referenced by SBOMs, asks the OSV.dev API (`/v1/querybatch`) for their advisories, and fetches the full record (`/v1/vulns/{id}`) of each one that is new or changed. For every such record it:
 
-1. Normalizes the vulnerability record — package names, version ranges, CVE/GHSA alias mappings, and CVSS scores
-2. Upserts the record into ArangoDB, skipping entries whose modification timestamp has not changed since the last run
-3. Builds `cve2purl` hub edges linking each CVE to the package PURLs it affects, with parsed version range metadata for fast query-time matching — only `SEMVER`-type ranges get this treatment; `GIT`-type ranges (commit-SHA based, common for C/C++ advisories) are used for PURL resolution but skipped for edge creation, since commit SHAs can't be compared as semantic versions
-4. Rebuilds `release2cve` materialized edges — connecting any existing release records whose SBOM packages fall within the affected version ranges
-5. Updates lifecycle tracking records for all active endpoints, recording whether each CVE was disclosed before or after the software was deployed
+1. Normalizes the record, including CVSS scores
+2. Upserts it into ArangoDB
+3. Builds `cve2purl` edges linking the advisory to the packages it affects. `SEMVER` and `ECOSYSTEM` ranges are matched; `GIT` ranges are not, because commit SHAs cannot be compared as versions
+4. Rebuilds the `release2cve` edges of releases whose SBOM packages fall within the affected ranges
+5. Updates lifecycle records for endpoints and refreshes release figures
 
-## How It Fits Into Ortelius
-
-Ortelius correlates the packages listed in your release SBOMs against the vulnerability intelligence ingested by this job. When a new CVE is disclosed against a package you have deployed, Ortelius detects it within the next sync cycle and surfaces it on your dashboard with MTTR tracking, SLA status, and blast-radius analysis across all affected endpoints.
-
-CVE data is refreshed from OSV.dev every 15 minutes by default. The loader uses a high-water-mark per ecosystem so only genuinely new or updated vulnerability records are processed on each run, keeping execution fast even as the OSV dataset grows.
+See [Vulnerability Data from OSV.dev](../../using-ortelius/osv-dev/) for what this means for users.
 
 ## Supported Ecosystems
 
-All ecosystems published in the OSV ecosystem index are processed automatically, including npm, PyPI, Maven, Go, NuGet, RubyGems, cargo (crates.io), Composer, apk (Alpine/Wolfi), and deb (Debian/Ubuntu). No configuration is required to add a new ecosystem — if OSV publishes it, the loader will pick it up.
+Any package URL that the OSV.dev API can resolve is covered, including npm, PyPI, Maven, Go, NuGet, RubyGems, crates.io, Composer, Alpine/Wolfi and Debian/Ubuntu packages. Package URLs that OSV rejects are logged and skipped.
 
 ## Schedule
 
-The CronJob runs every 15 minutes by default (`*/15 * * * *`) with `concurrencyPolicy: Forbid` to prevent overlapping runs. Actual cadence is deployment-specific. Choose a suitable interval with the platform administrator based on ingestion capacity and detection requirements.
+The CronJob runs every 15 minutes by default (`*/15 * * * *`) with `concurrencyPolicy: Forbid` to prevent overlapping runs. A run stops fetching after `OSV_RUN_BUDGET` (default 9 minutes), and the next run continues.
 
 ## State Persistence
 
-The loader tracks the last processed modification timestamp per ecosystem in ArangoDB. This prevents redundant reprocessing and ensures that lifecycle and edge updates are triggered only for genuinely new vulnerability disclosures.
+A record is fetched only when its modification date differs from the stored copy, so there is no separate high-water mark.
 
-High-water-mark records are stored in the shared `metadata` collection (one document per ecosystem, keyed by ecosystem name, e.g. `npm`, `pypi`) — the same collection the main Ortelius backend exposes generically via `GET/PUT /api/v1/metadata/:key`. Avoid writing to a key that matches an OSV ecosystem name through that API, as it will overwrite this job's high-water mark and force a full reprocess of that ecosystem's feed on the next run.
+## Lazy Edges
 
-## Data Integrity Repair
-
-After every ingestion run, the job performs a targeted repair pass (`RunRepair`, in `repair.go`) for dangling graph edges — `cve2purl` or `release2cve` edges left pointing at a `purl` or `cve` document that no longer exists (e.g. after manual cleanup or a partial failure elsewhere). It only touches the specific subset of edges currently broken, reusing the same `processEdges`/`newVuln` logic as normal ingestion, so it's safe and cheap to run on every execution — once something is fixed, the detection scan simply stops finding it.
-
-This is configurable via environment variables:
-
-| Variable                          | Default | Description                                                                 |
-|------------------------------------|---------|-------------------------------------------------------------------------------|
-| `ARANGO_REPAIR_ENABLED`            | `true`  | Set to `false` to skip the repair pass entirely for a run                    |
-| `ARANGO_REPAIR_QUERY_MEMORY_LIMIT_MB` | `512`   | Caps memory used by each detection scan; set to `0` to remove the cap        |
+With `LAZY_CVE_EDGES=true`, which the bundled Helm chart sets, the loader writes edges only for packages an SBOM already references. Enable it on the backend as well, so that packages referenced later get their edges.
 
 ## Configuration
 

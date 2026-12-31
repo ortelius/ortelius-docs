@@ -78,7 +78,7 @@ The exact order depends on whether the scanner is working from a **container ima
 
 Scan state lives in a single ArangoDB document at `metadata/relscanner_state` — not one document per repo. It holds two maps, `processed_repos` (last processed workflow-run ID per `owner/repo`) and `processed_releases` (last processed GitHub Release per `owner/repo`), both updated and re-saved as one document after each run. This prevents duplicate release records on subsequent runs.
 
-> **Collision warning:** this shares the `metadata` collection with the [`osvdev-job`](https://github.com/ortelius/osvdev-job) CronJob's per-ecosystem high-water marks and the backend's generic `GET/PUT /api/v1/metadata/:key` API. Avoid using the key `relscanner_state` through that API — doing so will corrupt or reset this job's scan state.
+> **Collision warning:** this shares the `metadata` collection with the backend's generic `GET/PUT /api/v1/metadata/:key` API. Avoid using the key `relscanner_state` through that API — doing so will corrupt or reset this job's scan state.
 
 ## Configuration
 

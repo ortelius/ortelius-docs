@@ -9,8 +9,11 @@ description: >
 
 Use Ortelius to explore, organize and monitor software throughout its published and deployed lifecycle.
 
-- [Discover and Monitor Software](my-software/) — build your organization-level inventory.
-- [Build Products](my-products/) — assemble a technology stack and choose component versions.
+- [Discover Software](discover-software/) — browse the shared catalog.
+- [My Software](my-software/) — monitor the organizations you depend on.
+- [My Products](my-products/) — assemble a technology stack and choose component versions.
+- [The Scanning Process](scanning-process/) — how repositories become releases and SBOMs.
+- [Vulnerability Data from OSV.dev](osv-dev/) — how vulnerabilities are matched to your software.
 - [Map Software to Endpoints](map-endpoints/) — maintain deployment evidence without runtime scanning.
 - [Read Exposure Reports](exposure-reports/) — distinguish post-publication and post-deployment risk.
 - [Read CVE Metrics](read-your-dashboard/) — operational metrics and SLA targets.

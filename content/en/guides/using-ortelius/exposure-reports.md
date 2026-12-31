@@ -1,7 +1,7 @@
 ---
 title: "Read Exposure Reports"
 linkTitle: "Read Exposure Reports"
-weight: 4
+weight: 7
 type: guides
 description: >
   Interpret post-publication, post-deployment and open vulnerability reporting.

@@ -1,7 +1,7 @@
 ---
 title: "Map Software to Endpoints"
 linkTitle: "Map Software to Endpoints"
-weight: 3
+weight: 6
 type: guides
 description: >
   Record deployed versions and maintain deployment history.
