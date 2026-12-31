@@ -4,12 +4,25 @@ linkTitle: "Discover Software"
 weight: 1
 type: guides
 description: >
-  The shared catalog of software published in Ortelius: what it is for and how to use it.
+  Open-source projects added by Ortelius users, and the vulnerabilities disclosed since their releases.
 ---
 
 ## What it is for
 
-Discover Software is the shared catalog. Use it to check what is known about software before you depend on it, and to choose what to monitor. You can browse it without an account. It is the home page when you are signed out.
+Discover Software is a shared catalog of **open-source projects that other Ortelius users have added**. When someone registers a public repository, it is scanned and listed here for everyone, so the catalog grows as the community uses it.
+
+Find the open-source software you use and view its **post-published release vulnerabilities**: those disclosed after a release was published. They show what has become known since you might have adopted that release, even though the software itself has not changed.
+
+You can browse the catalog without an account. It is the home page when you are signed out. When you are signed in, it can also list your own private organizations, which are not part of the public catalog.
+
+## Check the open-source software you use
+
+1. Find the project's organization with the **Name** filter.
+2. Read **Post-Published Release Vulnerabilities** on its card.
+3. Select **View Organization Details** to see each project, or select the card to open its releases.
+4. Select **Start Monitoring** to keep it in [My Software](../my-software/).
+
+If a project you use is missing, [add it](#add-software-that-is-not-listed). Other users can then find it too.
 
 ## What you see
 
@@ -30,11 +43,9 @@ Deployment figures are not shown here, because the catalog describes published s
 
 A card that reads **Queued for scan** or **Awaiting first scan** has been registered but has no data yet. A **Scan failed** message lists the repositories the scanner could not process. See [The Scanning Process](../scanning-process/).
 
-## How to use it
+## Filter the list
 
-1. Narrow the list with the **Name** filter. When you are signed in, the **View** filter also separates **My Private Orgs**, **My Software** and **Public**.
-2. Select a card to open its releases, or **View Organization Details** for a summary of each project.
-3. Select **Start Monitoring** to add the organization to [My Software](../my-software/). You must be signed in.
+Use the **Name** filter to narrow the list. When you are signed in, the **View** filter also separates **My Private Orgs**, **My Software** and **Public**. Adding an organization to My Software requires signing in.
 
 ## Add software that is not listed
 
