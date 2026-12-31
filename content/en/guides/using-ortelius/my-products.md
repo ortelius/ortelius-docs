@@ -1,7 +1,7 @@
 ---
 title: "My Products"
 linkTitle: "My Products"
-weight: 3
+weight: 4
 type: guides
 description: >
   Product tech stacks: what they are for, how to build one and how to share it.
