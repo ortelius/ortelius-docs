@@ -1,31 +1,55 @@
 ---
-title: "Discover and Monitor Software"
-linkTitle: "Discover and Monitor Software"
-weight: 1
+title: "My Software"
+linkTitle: "My Software"
+weight: 2
 type: guides
 description: >
-  Explore the public catalog and manage your monitored organizations.
+  Your list of monitored organizations: what it is for and how it works.
 ---
 
-## Discover Software
+## What it is for
 
-The default experience for signed-out visitors is the public software catalog. Search and filter organizations, open their published releases, inspect SBOMs and review known vulnerabilities. Deployment-specific figures are hidden in this catalog context.
+My Software is your list of the public and private software organizations you care about. Use it to follow newly disclosed vulnerabilities in software you depend on or own. It is the home page when you are signed in.
 
-## My Software
+The list contains:
 
-After signing in, My Software is the central list of public and private software organizations you monitor, including organizations you own or manage. An organization groups repositories by owner; it is not necessarily a single application.
+- organizations you selected **Start Monitoring** on,
+- organizations you are a member of, and
+- organizations still waiting for their first scan.
 
-1. Select **Add Organization** to browse Discover Software.
-2. Select **Start Monitoring** on an organization card to include it in My Software.
-3. If the required repository is missing, use Discover Software's **Add Organization** to open the onboarding workflow and register a repository.
-4. Open a monitored organization card to review its project cards and latest published versions, vulnerability summaries and mapped endpoints. Use **Rescan** on the monitored organization card menu to request a fresh scan; this queues work for the next scanner cycle, rather than running immediately.
+## How it works
 
-The card action menu allows you to stop monitoring an organization. This removes it from your personal monitored list, not the global scanner or other users' lists. Private membership is managed separately.
+Monitoring is a personal list. **Start Monitoring** does not scan anything by itself, and **Stop Monitoring** does not delete anything or affect other users. Ortelius scans repositories that have been [registered for scanning](../scanning-process/#which-repositories-are-scanned), and My Software shows you the results for the organizations on your list.
 
-## Suggested organizations
+Vulnerability figures change without a new build. When [OSV.dev](../osv-dev/) publishes an advisory for a package in one of your SBOMs, the affected releases are updated.
 
-Open **Suggested Organizations** when available to review upstream organizations inferred from the SBOMs of software you already monitor. Suggestions summarize matched packages and their use in your software. Add relevant organizations; not every dependency can be mapped to a known repository owner.
+## Add software
+
+- **From the catalog:** open [Discover Software](../discover-software/) and select **Start Monitoring** on a card.
+- **A repository that is not listed:** select **Add Organization** and register it.
+
+## Work with an organization
+
+Select a card to open its releases, or **View Organization Details** for a summary of each project. The card menu offers:
+
+| Action | What it does |
+| --- | --- |
+| Start Monitoring / Stop Monitoring | Adds the organization to your list or removes it. An organization you are a member of stays listed. |
+| Edit tags | Labels the organization, for example `production` or `vendor`. Only you see your tags. Use **Filter by tag** above the cards. |
+| Rescan | Asks the next scanner run to look at the organization's repositories again and to retry failed ones. It does not run immediately, and GitHub releases already stored are not rebuilt. |
+| Org settings | Shown to members of the organization. |
+
+## Suggested Organizations
+
+The Suggested Organizations report (`/suggested-organizations` on your Ortelius site) reads the SBOMs of the latest releases in My Software and names upstream organizations you use but do not monitor.
+
+- **Ready to add:** already published in Ortelius, so data is available now.
+- **Not yet in Ortelius:** adding one registers its repositories for scanning. Data appears after a scan.
+
+The report covers only packages whose SBOM identifies a source repository, so treat it as a starting point rather than a complete list. You can download it as CSV.
 
 ## Next steps
 
-Use **Add/View Products** to group the particular components a product relies on. Use **User Roles** to review access. See [Build Products](../my-products/) and [Read Exposure Reports](../exposure-reports/).
+- **Add/View Products** groups the components a product relies on. See [My Products](../my-products/).
+- **User Roles** controls who can do what. See [Manage Users and Roles](../../configure-ortelius/manage-users-and-roles/).
+- [Read Exposure Reports](../exposure-reports/).
